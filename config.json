@@ -1,0 +1,12 @@
+{
+  "$comment": "Managed automatically when syncing with upstream. Do not edit by hand.",
+  "schema_version": 1,
+  "onboarding_type": "reimplemented",
+  "action_type": "composite",
+  "upstream": {
+    "repository": "canonical/setup-lxd",
+    "synced_tag": "v1",
+    "synced_commit": "3eac370ae0706c5cf49daef0f892c58a34c7da57",
+    "archived": false
+  }
+}
