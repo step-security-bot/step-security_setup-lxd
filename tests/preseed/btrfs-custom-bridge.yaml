@@ -1,0 +1,23 @@
+networks:
+  - name: testbr0
+    type: bridge
+    config:
+      ipv4.address: 10.123.45.1/24
+      ipv4.nat: "true"
+      ipv6.address: none
+storage_pools:
+  - name: default
+    driver: btrfs
+    config:
+      size: 4GiB
+profiles:
+  - name: default
+    devices:
+      root:
+        type: disk
+        path: /
+        pool: default
+      eth0:
+        type: nic
+        name: eth0
+        network: testbr0
