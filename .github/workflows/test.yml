@@ -17,6 +17,11 @@ jobs:
     name: Lint scripts
     runs-on: ubuntu-latest
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: shellcheck scripts/*.sh tests/*.sh
 
@@ -29,6 +34,11 @@ jobs:
         runner: ${{ github.actor == 'dependabot[bot]' && fromJSON('["ubuntu-latest"]') || fromJSON('["ubuntu-24.04", "ubuntu-latest"]') }}
     runs-on: ${{ matrix.runner }}
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./
       - name: Assert
@@ -48,6 +58,11 @@ jobs:
         include: ${{ github.actor == 'dependabot[bot]' && fromJSON('[{"title":"LTS track 5.21","channel":"5.21/stable","want-tracking":"5.21/stable","want-version":"5.21"}]') || fromJSON('[{"title":"LTS track 5.21","channel":"5.21/stable","want-tracking":"5.21/stable","want-version":"5.21"},{"title":"Track 6","channel":"6/stable","want-tracking":"6/stable","want-version":"6."},{"title":"latest/stable with Docker present","channel":"latest/stable","want-tracking":"latest/stable","egress":"true"},{"title":"btrfs preseed with custom bridge","channel":"latest/stable","preseed-file":"tests/preseed/btrfs-custom-bridge.yaml","bridges":"testbr0","want-driver":"btrfs","want-network":"testbr0","egress":"true"}]') }}
     runs-on: ubuntu-latest
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Load preseed
@@ -87,6 +102,11 @@ jobs:
         include: ${{ github.actor == 'dependabot[bot]' && fromJSON('[{"field":"invalid channel","channel":"--classic"}]') || fromJSON('[{"field":"invalid group","group":"not a group;"},{"field":"invalid bridge name","bridges":"lxdbr0, $(whoami)"},{"field":"invalid channel","channel":"--classic"}]') }}
     runs-on: ubuntu-latest
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: action
         continue-on-error: true
